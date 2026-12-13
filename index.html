@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Tool Install V2.0</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231e1f22'/%3E%3Cpath d='M28 32h44L50 66z' fill='%23f2f2f3'/%3E%3Cpath d='M28 32h44L50 66z' fill='none' stroke='%233a3b40' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root { --bg:#0b0c10; --card:#17181c; --card-2:#1e1f22; --fg:#f2f2f3; --muted:#9a9ba1; --accent:#3d7bff; --border:#2a2b30; --ok:#2fbf71; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body { height:100%; }
+body { font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--fg); display:flex; align-items:center; justify-content:center; min-height:100vh; padding:24px; position:relative; overflow-x:hidden; }
+.bg-aurora { position:fixed; inset:0; z-index:0; background:radial-gradient(1200px 600px at 20% -10%, rgba(61,123,255,0.18), transparent 60%), radial-gradient(1000px 500px at 90% 110%, rgba(150,80,255,0.14), transparent 60%), radial-gradient(800px 500px at 50% 50%, rgba(0,180,140,0.08), transparent 60%); filter:blur(20px); }
+.bg-grid { position:fixed; inset:0; z-index:0; background-image:linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px); background-size:44px 44px; mask-image:radial-gradient(ellipse 80% 60% at 50% 40%, #000 30%, transparent 75%); }
+.card { position:relative; z-index:1; width:100%; max-width:440px; background:linear-gradient(180deg, var(--card-2), var(--card)); border:1px solid var(--border); border-radius:18px; padding:28px; box-shadow:0 24px 60px rgba(0,0,0,0.5); }
+.head { display:flex; align-items:center; gap:14px; margin-bottom:22px; }
+.icon-tile { width:52px; height:52px; border-radius:13px; background:linear-gradient(145deg, #2a2d38, #1a1c22); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:1.3rem; color:#fff; }
+h1 { font-size:1.35rem; font-weight:650; }
+#fileNameHead { color:var(--muted); font-size:0.88rem; margin-top:2px; }
+.section { margin-bottom:20px; }
+.section-label { display:flex; align-items:center; gap:8px; font-size:0.8rem; font-weight:600; text-transform:uppercase; letter-spacing:0.4px; color:var(--muted); margin-bottom:10px; }
+.section-label i { color:var(--accent); }
+.steps { list-style:none; display:flex; flex-direction:column; gap:9px; }
+.steps li { display:flex; align-items:center; gap:11px; font-size:0.92rem; color:#cfd0d6; }
+.step-num { width:24px; height:24px; border-radius:8px; background:#20222a; border:1px solid var(--border); display:inline-flex; align-items:center; justify-content:center; font-size:0.75rem; color:var(--muted); flex-shrink:0; }
+.password { display:flex; align-items:center; background:#101116; border:1px solid var(--border); border-radius:11px; overflow:hidden; }
+.password-label { display:flex; align-items:center; gap:8px; padding:12px 14px; font-size:0.85rem; color:var(--muted); }
+.password-label i { color:#ffc53d; }
+.password-sep { width:1px; align-self:stretch; background:var(--border); }
+.password-value { padding:8px 14px; display:flex; align-items:center; min-height:40px; }
+.pass-text { font-family:ui-monospace, Consolas, monospace; font-size:1.1rem; letter-spacing:2px; color:#f2f2f3; font-weight:600; }
+.download-btn { width:100%; display:flex; align-items:center; justify-content:center; gap:10px; background:linear-gradient(180deg, #4a88ff, var(--accent)); border:none; border-radius:12px; padding:14px; color:#fff; font-size:1rem; font-weight:650; cursor:pointer; transition:transform 0.08s ease, filter 0.15s ease; }
+.download-btn:hover { filter:brightness(1.08); }
+.download-btn:active { transform:translateY(1px); }
+.download-btn:disabled { opacity:0.55; cursor:default; filter:none; }
+.ghost-btn { width:100%; margin-top:12px; display:flex; align-items:center; justify-content:center; gap:8px; background:transparent; border:1px solid var(--border); border-radius:12px; padding:12px; color:#cfd0d6; font-size:0.9rem; cursor:pointer; }
+.ghost-btn:hover { background:#1a1c22; }
+.meta { margin-top:18px; display:flex; align-items:center; gap:9px; justify-content:center; font-size:0.78rem; color:var(--muted); }
+.dot { width:3px; height:3px; border-radius:50%; background:var(--muted); }
+.toast { position:fixed; bottom:28px; left:50%; transform:translateX(-50%) translateY(20px); background:#1e1f22; border:1px solid var(--border); color:var(--fg); padding:11px 18px; border-radius:10px; font-size:0.88rem; display:flex; align-items:center; gap:9px; opacity:0; pointer-events:none; transition:opacity 0.2s ease, transform 0.2s ease; z-index:20; }
+.toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+.toast i { color:var(--ok); }
+.overlay { position:fixed; inset:0; background:rgba(0,0,0,0.6); display:none; align-items:center; justify-content:center; padding:20px; z-index:10; }
+.overlay.open { display:flex; }
+.sheet { background:#1a1b20; border:1px solid var(--border); border-radius:16px; width:100%; max-width:420px; max-height:80vh; overflow:hidden; display:flex; flex-direction:column; }
+.sheet-head { display:flex; align-items:center; justify-content:space-between; padding:16px 18px; border-bottom:1px solid var(--border); }
+.sheet-head h2 { font-size:1rem; font-weight:650; }
+.x { background:none; border:none; color:var(--muted); font-size:1.5rem; cursor:pointer; line-height:1; }
+.sheet-body { padding:18px; overflow-y:auto; }
+.procedure { list-style:none; display:flex; flex-direction:column; gap:16px; }
+.procedure b { display:block; margin-bottom:3px; font-size:0.9rem; }
+.procedure p { font-size:0.85rem; color:var(--muted); }
+.procedure code { background:#101116; border:1px solid var(--border); border-radius:6px; padding:1px 6px; font-size:0.8rem; }
+.procedure .pass-text { font-size:1rem; }
+.progress { width:100%; height:6px; background:#1a1c22; border-radius:3px; overflow:hidden; margin-top:14px; }
+.progress-fill { height:100%; width:0%; background:linear-gradient(90deg, #3d7bff, #7ea4ff); border-radius:3px; transition:width 0.4s ease; }
+@media (max-width:480px) { .card { padding:20px; } }
+</style>
+</head>
+<body>
+
+  <div class="bg-aurora" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <main class="card">
+
+    <header class="head">
+      <div class="icon-tile"><i class="fa-solid fa-cube"></i></div>
+      <div>
+        <h1>Tool Install</h1>
+        <p id="fileNameHead">V2.0 · 45.4 MB</p>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="section-label"><i class="fa-solid fa-circle-info"></i><span>Before you begin</span></div>
+      <ol class="steps">
+        <li><span class="step-num">1</span><span>Save the package to your computer</span></li>
+        <li><span class="step-num">2</span><span>Use the password below when extracting</span></li>
+        <li><span class="step-num">3</span><span>Unpack the contents into any folder</span></li>
+      </ol>
+    </section>
+
+    <section class="section">
+      <div class="section-label"><i class="fa-solid fa-lock"></i><span>Archive password</span></div>
+      <div class="password">
+        <span class="password-label"><i class="fa-solid fa-key"></i>Password</span>
+        <span class="password-sep"></span>
+        <span class="password-value"><span class="pass-text">2026</span></span>
+      </div>
+    </section>
+
+    <button class="download-btn" id="downloadBtn" type="button">
+      <i class="fa-solid fa-arrow-down"></i>
+      <span class="btn-text" id="btnText">Preparing…</span>
+    </button>
+    <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+
+    <button class="ghost-btn" id="instructionBtn" type="button">
+      <i class="fa-regular fa-circle-question"></i>
+      <span>Full instructions</span>
+    </button>
+
+    <div class="meta">
+      <span><i class="fa-regular fa-file-zipper"></i> <span id="fileNameMeta">tool_setupV2.0.rar</span></span>
+      <span class="dot"></span>
+      <span><i class="fa-regular fa-hard-drive"></i> 45.4 MB</span>
+    </div>
+
+  </main>
+
+  <div class="toast" id="toast"><i class="fa-solid fa-circle-check"></i><span id="toastText">Done</span></div>
+
+  <div id="infoPopup" class="overlay" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+    <div class="sheet">
+      <header class="sheet-head">
+        <h2 id="mtitle">Full instructions</h2>
+        <button class="x" id="modalCloseBtn" aria-label="Close">&times;</button>
+      </header>
+      <div class="sheet-body">
+        <ol class="procedure">
+          <li><b>1 — Download</b><p>Click “Get the package” and save the file to your computer.</p></li>
+          <li><b>2 — Extract</b><p>Right-click <code>tool_setupV2.0.rar</code> and choose “Extract All”, or open it with 7-Zip / WinRAR.</p></li>
+          <li><b>3 — Enter password</b><p>When asked, use this: <span class="pass-text">2026</span></p></li>
+          <li><b>4 — Done</b><p>Unpack the contents into a folder of your choice and you're set.</p></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+<script>
+(function () {
+  var LINK = "https://share.google/z6cIsuFW5WhvMRwAV";
+  var btn = document.getElementById("downloadBtn");
+  var btnText = document.getElementById("btnText");
+  var fill = document.getElementById("progressFill");
+  var toast = document.getElementById("toast");
+  var toastText = document.getElementById("toastText");
+
+  function setStatus(text, pct) {
+    btnText.textContent = text;
+    if (fill) fill.style.width = (pct || 0) + "%";
+  }
+
+  function showToast(msg) {
+    toastText.textContent = msg;
+    toast.classList.add("show");
+    setTimeout(function () { toast.classList.remove("show"); }, 2600);
+  }
+
+  btn.disabled = true;
+  setStatus("Verifying browser…", 15);
+  setTimeout(function () { setStatus("Preparing download…", 65); }, 600);
+  setTimeout(function () {
+    setStatus("Almost ready…", 90);
+    setTimeout(function () {
+      setStatus("Get the package", 100);
+      btn.disabled = false;
+      btn.onclick = function () { window.open(LINK, "_blank"); };
+    }, 400);
+  }, 1100);
+
+  document.getElementById("instructionBtn").addEventListener("click", function () {
+    document.getElementById("infoPopup").classList.add("open");
+  });
+  document.getElementById("modalCloseBtn").addEventListener("click", function () {
+    document.getElementById("infoPopup").classList.remove("open");
+  });
+  document.getElementById("infoPopup").addEventListener("click", function (e) {
+    if (e.target === e.currentTarget) e.currentTarget.classList.remove("open");
+  });
+})();
+</script>
+</body>
+</html>
